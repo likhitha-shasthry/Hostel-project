@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Apply for Multiple Day Pass</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script src="md-tailwind-config.js"></script>
+    
+    <link rel="stylesheet" href="md-style.css">
+</head>
+<body class="bg-background text-on-surface min-h-screen flex">
+
+    <aside class="nav-collapsed group hover:nav-expanded transition-all duration-300 ease-in-out bg-white border-r border-surface-container flex flex-col fixed h-full z-50 overflow-hidden" id="sidebar">
+        <div class="p-6 flex items-center gap-4">
+            <div class="min-w-[32px] h-8 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-white text-xl">bolt</span>
+            </div>
+            <span class="font-headline font-extrabold text-xl text-primary whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Kinetic</span>
+        </div>
+        <nav class="flex-1 px-4 py-8 space-y-2">
+            <a class="flex items-center gap-4 p-3 rounded-full hover:bg-surface-container-low text-primary bg-surface-container-low" href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-4 p-3 rounded-full hover:bg-surface-container-low text-on-surface-variant" href="#">
+                <span class="material-symbols-outlined">description</span>
+                <span class="font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">My Passes</span>
+            </a>
+            <a class="flex items-center gap-4 p-3 rounded-full hover:bg-surface-container-low text-on-surface-variant" href="#">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Alerts</span>
+            </a>
+            <a class="flex items-center gap-4 p-3 rounded-full hover:bg-surface-container-low text-on-surface-variant" href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Settings</span>
+            </a>
+        </nav>
+        <div class="p-4 mt-auto">
+            <div class="flex items-center gap-4 p-2 rounded-full hover:bg-red-50 text-red-600 cursor-pointer">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Logout</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="flex-1 ml-20 transition-all duration-300">
+        <header class="w-full px-8 py-6 flex justify-between items-center bg-white/50 backdrop-blur-md sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95">
+                    arrow_back
+                </button>
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-primary mb-0.5">Application Form</p>
+                    <h1 class="font-headline text-2xl font-extrabold text-on-surface">Apply for Multiple Day Pass</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full">notifications</button>
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-white kinetic-shadow">
+                    <img alt="Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=Alex+Thompson&background=7c5dfa&color=fff"/>
+                </div>
+            </div>
+        </header>
+
+        <main class="p-8 max-w-[1440px] mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-8 space-y-8">
+                    <section class="gradient-violet rounded-[2.5rem] p-10 text-white relative overflow-hidden kinetic-shadow">
+                        <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-[80px]"></div>
+                        <div class="relative z-10">
+                            <h2 class="text-xl font-headline font-bold mb-8">Student Identity</h2>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-white/70 mb-2">Student Name</p>
+                                    <p class="font-headline font-bold text-lg"></p>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-white/70 mb-2">USN</p>
+                                    <p class="font-headline font-bold text-lg"></p>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-white/70 mb-2">Block</p>
+                                    <p class="font-headline font-bold text-lg"></p>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-white/70 mb-2">Room No</p>
+                                    <p class="font-headline font-bold text-lg"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="bg-white rounded-[2.5rem] p-10 kinetic-shadow">
+                        <h2 class="text-2xl font-extrabold font-headline mb-10 text-on-surface">Multiple Day Pass Specifications</h2>
+                        <div class="space-y-8">
+                            <div class="space-y-3">
+                                <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-2">Reason for Leaving</label>
+                                <div class="relative group">
+                                    <select class="w-full bg-surface-container-low border-none rounded-2xl px-6 py-5 focus:ring-4 focus:ring-primary/10 appearance-none text-on-surface font-semibold cursor-pointer group-hover:bg-surface-container-high transition-colors">
+                                        <option>Select a reason</option>
+                                        <option>Home Visit</option>
+                                        <option>Academic Project / Internship</option>
+                                        <option>Medical Emergency</option>
+                                        <option>Competitive Event</option>
+                                        <option>Other Personal Work</option>
+                                    </select>
+                                    <div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none">
+                                        <span class="material-symbols-outlined text-primary"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-3">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-2">From Date</label>
+                                    <div class="relative group">
+                                        <input class="w-full bg-surface-container-low border-none rounded-2xl px-6 py-5 focus:ring-4 focus:ring-primary/10 text-on-surface font-semibold group-hover:bg-surface-container-high transition-colors" type="date"/>
+                                        <span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-primary pointer-events-none">calendar_today</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-2">To Date</label>
+                                    <div class="relative group">
+                                        <input class="w-full bg-surface-container-low border-none rounded-2xl px-6 py-5 focus:ring-4 focus:ring-primary/10 text-on-surface font-semibold group-hover:bg-surface-container-high transition-colors" type="date"/>
+                                        <span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-primary pointer-events-none">event</span>
+                                    </div>
+                                </div>
+                            </div>
+                           <!--<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-3">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-2">Departure Time</label>
+                                    <div class="relative group">
+                                        <input class="w-full bg-surface-container-low border-none rounded-2xl px-6 py-5 focus:ring-4 focus:ring-primary/10 text-on-surface font-semibold group-hover:bg-surface-container-high transition-colors" type="time"/>
+                                        <span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-primary pointer-events-none">departure_board</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-2">Return Time</label>
+                                    <div class="relative group">
+                                        <input class="w-full bg-surface-container-low border-none rounded-2xl px-6 py-5 focus:ring-4 focus:ring-primary/10 text-on-surface font-semibold group-hover:bg-surface-container-high transition-colors" type="time"/>
+                                        <span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-primary pointer-events-none">access_time</span>
+                                    </div>
+                                </div>
+                            </div>-->
+                        </div>
+                        <div class="mt-16">
+                            <button class="w-full py-6 gradient-violet text-white font-extrabold text-xl rounded-full shadow-2xl shadow-primary/30 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                                Apply Multiple Day Pass
+                            </button>
+                            <div class="flex items-center justify-center gap-2 mt-6 text-on-surface-variant text-sm">
+                                <span class="material-symbols-outlined text-sm">verified_user</span>
+                                <p>Digital signature will be applied automatically</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="lg:col-span-4 space-y-8">
+                    <div class="bg-[#f0edff] rounded-[2.5rem] p-8 border border-primary/10">
+                        <h3 class="text-xl font-extrabold font-headline mb-8 flex items-center gap-3 text-primary">
+                            <span class="material-symbols-outlined">rule</span>
+                            Essential Guidelines
+                        </h3>
+                        <ul class="space-y-8">
+                            <li class="flex gap-4 group">
+                                <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-primary kinetic-shadow">
+                                    <span class="material-symbols-outlined">family_restroom</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm text-on-surface">Guardian Consent</p>
+                                    <p class="text-xs text-on-surface-variant leading-relaxed mt-1">Automatic SMS verification will be sent to your registered guardian.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4 group">
+                                <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-primary kinetic-shadow">
+                                    <span class="material-symbols-outlined">alarm</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm text-on-surface">In-Time Policy</p>
+                                    <p class="text-xs text-on-surface-variant leading-relaxed mt-1">Late arrivals beyond 08:30 PM incur disciplinary points.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <button class="fixed bottom-8 right-8 w-14 h-14 gradient-violet rounded-full flex items-center justify-center text-white md:hidden shadow-2xl z-50">
+        <span class="material-symbols-outlined">send</span>
+    </button>
+
+    <script src="md-script.js"></script>
+</body>
+</html>

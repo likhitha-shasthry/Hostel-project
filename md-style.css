@@ -1,0 +1,32 @@
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+
+h1, h2, h3, .brand-font { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.gradient-violet {
+    background: linear-gradient(135deg, #8162ff 0%, #a48aff 100%);
+}
+
+.kinetic-shadow {
+    box-shadow: 0 10px 40px -10px rgba(124, 93, 250, 0.15);
+}
+
+.nav-collapsed { 
+    width: 80px; 
+}
+
+.nav-expanded { 
+    width: 260px; 
+}
+
+/* Ensure sidebar items don't wrap when collapsing */
+.whitespace-nowrap {
+    white-space: nowrap;
+}

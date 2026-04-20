@@ -1,0 +1,33 @@
+body { font-family: 'Manrope', sans-serif; }
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.tonal-shift-no-borders {
+    background: linear-gradient(135deg, #fdf3ff 0%, #f3e2ff 100%);
+}
+
+#sidebar {
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-label {
+    transition: opacity 0.2s ease-in-out;
+    white-space: nowrap;
+}
+
+#sidebar.collapsed .nav-label {
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    margin: 0;
+}
+
+#sidebar.collapsed .sidebar-header-text {
+    display: none;
+}
+
+#sidebar.collapsed {
+    width: 80px;
+}
