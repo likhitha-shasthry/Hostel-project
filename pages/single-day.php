@@ -1,3 +1,70 @@
+<?php
+require_once("../config/db.php");
+$result = $conn->query("SELECT mobile_access FROM system_settings LIMIT 1");
+
+$mobile_access = 1; // default allow
+
+if ($result && $result->num_rows > 0) {
+    $row = $result->fetch_assoc();
+    $mobile_access = $row['mobile_access'];
+}
+
+$user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+
+$is_mobile = preg_match('/Mobile|Android|iPhone|iPad/i', $user_agent);
+
+if ($mobile_access == 0 && $is_mobile) {
+    echo "<script>alert('Mobile access is disabled by admin ❌'); window.location='../index.php';</script>";
+    exit();
+}
+session_start();
+
+
+
+date_default_timezone_set('Asia/Kolkata');
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+   if (!isset($_SESSION['usn'])) {
+    echo "Session expired or not set. Please login again.";
+    exit();
+}
+
+$usn = $_SESSION['usn'];
+
+    // current time
+    $pass_taken = date("Y-m-d H:i:s");
+
+    // current date
+    $current_date = date("Y-m-d");
+
+    // expected return = same date 6:30 PM
+    $expected_return = $current_date . " 18:30:00";
+
+    $sql_insert = "INSERT INTO outpass 
+        (USN, pass_type, pass_taken_datetime, expected_return_datetime, status)
+        VALUES
+        ('$usn', 'single_day', '$pass_taken', '$expected_return', 'applied')";
+
+    if ($conn->query($sql_insert)) {
+        echo "<script>alert('Pass Applied Successfully');</script>";
+    } else {
+        echo "Error: " . $conn->error;
+    }
+}
+
+$usn = $_SESSION['usn'];
+
+$sql = "SELECT * FROM students WHERE USN='$usn'";
+$result = $conn->query($sql);
+if ($result->num_rows > 0) {
+    $student = $result->fetch_assoc();
+} else {
+    echo "Student not found";
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html class="light" lang="en">
 <head>
@@ -9,8 +76,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     
-    <link rel="stylesheet" href="single-day-style.css">
-    <script src="sd-tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/single-day-style.css">
+    <script src="../assets/config/sd-tailwind-config.js"></script>
 </head>
 <body class="bg-surface text-on-surface min-h-screen flex flex-col">
 
@@ -59,7 +126,7 @@
             <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <button class="group flex items-center text-slate-400 hover:text-primary mb-3 transition-colors font-bold text-sm">
-                        <a href="index.html">
+                        <a href="index2.php">
                         <span class="material-symbols-outlined text-[20px] mr-2 transition-transform group-hover:-translate-x-1">arrow_back</span> Back to Dashboard
                     </button>
                     </a>
@@ -104,7 +171,7 @@
 
                 <div class="w-full lg:w-2/3">
                     <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-100">
-                        <form class="space-y-10">
+                        <form class="space-y-10" method="POST">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 pb-8 border-b border-slate-100">
                                 <div class="col-span-full mb-2">
                                     <div class="flex items-center gap-2 text-slate-400">
@@ -114,19 +181,27 @@
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-extrabold text-slate-400 mb-1 ml-1 uppercase tracking-wider">USN</label>
-                                    <div class="bg-slate-50/50 rounded-2xl px-6 py-3 text-slate-500 font-bold border border-slate-100"></div>
+                                    <div class="bg-slate-50/50 rounded-2xl px-6 py-3 text-slate-500 font-bold border border-slate-100">
+                                      <?php echo $student['USN']; ?>
+                                          </div>
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-extrabold text-slate-400 mb-1 ml-1 uppercase tracking-wider">Student Name</label>
-                                   <div class="bg-slate-50/50 rounded-2xl px-6 py-3 text-slate-500 font-bold border border-slate-100"></div>
+                                     <div class="bg-slate-50/50 rounded-2xl px-6 py-3 text-slate-500 font-bold border border-slate-100">
+                                       <?php echo $student['name']; ?>
+                                         </div>
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-extrabold text-slate-400 mb-1 ml-1 uppercase tracking-wider">Room Number</label>
-                                    <div class="bg-slate-50/50 rounded-2xl px-6 py-3 text-slate-500 font-bold border border-slate-100"></div> 
+                                     <div class="bg-slate-50/50 rounded-2xl px-6 py-3 text-slate-500 font-bold border border-slate-100">
+                                           <?php echo $student['room_no']; ?>
+                                              </div>
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-extrabold text-slate-400 mb-1 ml-1 uppercase tracking-wider">Block Number</label>
-                                   <div class="bg-slate-50/50 rounded-2xl px-6 py-3 text-slate-500 font-bold border border-slate-100"></div>
+                                    <div class="bg-slate-50/50 rounded-2xl px-6 py-3 text-slate-500 font-bold border border-slate-100">
+                                     <?php echo $student['block_no']; ?>
+                                           </div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
@@ -180,6 +255,6 @@
         <button class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">history</span></button>
     </nav>
 
-    <script src="single-day-script.js"></script>
+    <script src="../assets/js/single-day-script.js"></script>
 </body>
 </html>

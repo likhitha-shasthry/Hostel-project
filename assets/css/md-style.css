@@ -18,15 +18,27 @@ h1, h2, h3, .brand-font {
     box-shadow: 0 10px 40px -10px rgba(124, 93, 250, 0.15);
 }
 
-.nav-collapsed { 
-    width: 80px; 
-}
 
-.nav-expanded { 
-    width: 260px; 
-}
 
 /* Ensure sidebar items don't wrap when collapsing */
 .whitespace-nowrap {
     white-space: nowrap;
+}
+
+#sidebar {
+    width: 80px;
+    transition: all 0.3s ease;
+}
+
+#sidebar.expanded {
+    width: 250px;
+}
+
+/* hide text when collapsed */
+#sidebar .nav-label {
+    display: none;
+}
+
+#sidebar.expanded .nav-label {
+    display: inline;
 }
